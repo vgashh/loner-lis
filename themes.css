@@ -33,6 +33,8 @@
   --overlay: rgba(8, 4, 17, 0.12);
 
   --glass-blur: 24px;
+  --abyss-bottom: #05030d;
+  --angler-glow: rgba(155, 119, 255, 0.72);
 }
 
 [data-theme="soft-lavender"] {
@@ -68,4 +70,6 @@
   --overlay: rgba(239, 229, 255, 0.12);
 
   --glass-blur: 22px;
+  --abyss-bottom: #281b43;
+  --angler-glow: rgba(107, 204, 218, 0.55);
 }
