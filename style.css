@@ -1246,3 +1246,130 @@ a:focus-visible {
     animation: none;
   }
 }
+
+/* SOFT LAVENDER — LIGHT PRICE-LIST GLASS */
+[data-theme="soft-lavender"] .price-section {
+  color: var(--price-text);
+}
+
+[data-theme="soft-lavender"] .price-heading h2,
+[data-theme="soft-lavender"] .price-section-heading h3,
+[data-theme="soft-lavender"] .price-card .service-copy h4,
+[data-theme="soft-lavender"] .category-title,
+[data-theme="soft-lavender"] .service-item h5 {
+  color: var(--price-text);
+  text-shadow: none;
+}
+
+[data-theme="soft-lavender"] .price-heading .section-kicker,
+[data-theme="soft-lavender"] .price-section-heading .section-kicker {
+  color: var(--price-muted);
+}
+
+[data-theme="soft-lavender"] .price-heading > p:last-child,
+[data-theme="soft-lavender"] .price-card .service-copy p,
+[data-theme="soft-lavender"] .service-item p,
+[data-theme="soft-lavender"] .contact-panel p {
+  color: var(--price-description);
+}
+
+[data-theme="soft-lavender"] .price-card {
+  border: 1px solid rgba(139, 92, 246, 0.25);
+  background: rgba(255, 255, 255, 0.72);
+  box-shadow: 0 16px 42px rgba(80, 52, 126, 0.12), inset 0 1px 0 rgba(255, 255, 255, 0.85);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+}
+
+[data-theme="soft-lavender"] .price-card:hover {
+  border-color: rgba(124, 58, 237, 0.55);
+  background: rgba(255, 255, 255, 0.86);
+  box-shadow: 0 22px 52px rgba(91, 33, 182, 0.17), 0 0 25px rgba(139, 92, 246, 0.16);
+}
+
+[data-theme="soft-lavender"] .package-featured {
+  border-color: rgba(139, 92, 246, 0.38);
+  background: rgba(245, 240, 255, 0.84);
+  box-shadow: 0 18px 46px rgba(91, 33, 182, 0.14), inset 0 1px 0 rgba(255, 255, 255, 0.92);
+}
+
+[data-theme="soft-lavender"] .package-featured:hover {
+  background: rgba(255, 255, 255, 0.94);
+}
+
+[data-theme="soft-lavender"] .offer-badge,
+[data-theme="soft-lavender"] .popular-badge {
+  border: 1px solid rgba(124, 58, 237, 0.22);
+  background: rgba(124, 58, 237, 0.14);
+  color: #5b21b6;
+  text-shadow: none;
+}
+
+[data-theme="soft-lavender"] .popular-badge {
+  border-color: rgba(8, 145, 178, 0.24);
+  background: rgba(8, 145, 178, 0.12);
+  color: #155e75;
+}
+
+[data-theme="soft-lavender"] .price-value,
+[data-theme="soft-lavender"] .service-price {
+  border: 1px solid rgba(124, 58, 237, 0.22);
+  background: rgba(124, 58, 237, 0.14);
+  color: #5b21b6;
+  text-shadow: none;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.09);
+}
+
+[data-theme="soft-lavender"] .category-title span,
+[data-theme="soft-lavender"] .heading-mark {
+  border-color: rgba(139, 92, 246, 0.25);
+  background: rgba(124, 58, 237, 0.08);
+  color: #6d28d9;
+  box-shadow: 0 4px 14px rgba(124, 58, 237, 0.08);
+}
+
+[data-theme="soft-lavender"] .service-item {
+  border: 1px solid transparent;
+  background: rgba(255, 255, 255, 0.55);
+  box-shadow: 0 3px 12px rgba(80, 52, 126, 0.045);
+}
+
+[data-theme="soft-lavender"] .service-item:hover {
+  transform: translateY(-4px) scale(1.015);
+  background: rgba(255, 255, 255, 0.92);
+  border-color: rgba(124, 58, 237, 0.6);
+  box-shadow: 0 8px 24px rgba(139, 92, 246, 0.20);
+}
+
+[data-theme="soft-lavender"] .service-item:hover p {
+  color: #382451;
+}
+
+[data-theme="soft-lavender"] .contact-panel {
+  border-color: rgba(139, 92, 246, 0.25);
+  background: rgba(255, 255, 255, 0.76);
+  box-shadow: 0 16px 42px rgba(80, 52, 126, 0.12);
+}
+
+[data-theme="soft-lavender"] .contact-button {
+  border-color: rgba(255, 255, 255, 0.7);
+  background: linear-gradient(120deg, #8b5cf6, #6d28d9);
+}
+
+[data-theme="soft-lavender"] .price-jump {
+  border-color: rgba(124, 58, 237, 0.28);
+  background: linear-gradient(100deg, rgba(167, 139, 250, 0.24), rgba(103, 232, 249, 0.16));
+  color: #382451;
+  box-shadow: 0 5px 22px rgba(124, 58, 237, 0.13);
+}
+
+[data-theme="soft-lavender"] .price-jump:hover {
+  border-color: rgba(124, 58, 237, 0.6);
+  box-shadow: 0 8px 28px rgba(124, 58, 237, 0.2);
+}
+
+@media (max-width: 620px) {
+  [data-theme="soft-lavender"] .service-item:hover {
+    transform: translateY(-3px) scale(1.01);
+  }
+}
