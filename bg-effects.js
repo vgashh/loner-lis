@@ -42,6 +42,9 @@
   let width = 0;
   let height = 0;
   let dpr = 1;
+  let lastDocumentHeight = 0;
+  let angler = { x: 0, y: 0, direction: 1, phase: 0, flash: 0, hovered: false };
+  let resizeQueued = false;
 
   let lastTime = 0;
   let elapsed = 0;
@@ -71,35 +74,47 @@
   // 3. ИЗМЕНЕНИЕ РАЗМЕРА CANVAS
   // =========================================================
 
+  function getDocumentHeight() {
+    return Math.max(
+      document.documentElement.scrollHeight,
+      document.body ? document.body.scrollHeight : 0,
+      window.innerHeight
+    );
+  }
+
   function resize() {
     width = window.innerWidth;
-    height = window.innerHeight;
+    height = getDocumentHeight();
+    lastDocumentHeight = height;
 
-    dpr = Math.min(window.devicePixelRatio || 1, 2);
+    dpr = Math.min(window.devicePixelRatio || 1, 1.5);
 
     canvas.width = Math.round(width * dpr);
     canvas.height = Math.round(height * dpr);
-
     canvas.style.width = width + "px";
     canvas.style.height = height + "px";
 
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
     createPlants();
 
     for (const f of fish) {
-      f.x = clamp(
-        f.x,
-        f.radius + 5,
-        width - f.radius - 5
-      );
-
-      f.y = clamp(
-        f.y,
-        f.radius + 5,
-        height * 0.85
-      );
+      f.x = clamp(f.x, f.radius + 5, width - f.radius - 5);
+      f.y = clamp(f.y, f.radius + 5, height * 0.88);
     }
+
+    angler.x = clamp(angler.x || width * 0.5, 120, Math.max(120, width - 120));
+    angler.y = height - 150;
+  }
+
+  function queueResize() {
+    if (resizeQueued) return;
+    resizeQueued = true;
+    requestAnimationFrame(() => {
+      resizeQueued = false;
+      if (getDocumentHeight() !== lastDocumentHeight || window.innerWidth !== width) {
+        resize();
+      }
+    });
   }
 
   // =========================================================
@@ -110,14 +125,14 @@
     plants.length = 0;
 
     const count = Math.max(
-      12,
-      Math.floor(width / 30)
+      18,
+      Math.floor(width / 24)
     );
 
     for (let i = 0; i < count; i++) {
       plants.push({
         x: (i / (count - 1)) * width,
-        height: random(height * 0.07, height * 0.23),
+        height: random(110, Math.min(310, Math.max(150, height * 0.10))),
         width: random(5, 15),
         phase: random(0, TAU),
         speed: random(0.4, 1.1),
@@ -165,7 +180,7 @@
       big,
 
       x: random(0, width),
-      y: random(height * 0.13, height * 0.78),
+      y: random(height * 0.08, height * 0.84),
 
       vx: direction * baseSpeed,
       vy: random(-15, 15),
@@ -310,7 +325,7 @@
     f.eaten = false;
 
     f.x = random(0, width);
-    f.y = random(height * 0.15, height * 0.75);
+    f.y = random(height * 0.12, height * 0.82);
 
     f.vx = Math.cos(f.angle) * f.baseSpeed;
     f.vy = Math.sin(f.angle) * f.baseSpeed;
@@ -773,7 +788,7 @@
       f.vy += 70 * dt;
     }
 
-    if (f.y > height * 0.83) {
+    if (f.y > height * 0.87) {
       f.vy -= 70 * dt;
     }
 
@@ -786,7 +801,7 @@
     f.y = clamp(
       f.y,
       margin,
-      height * 0.85
+      height * 0.89
     );
   }
 
@@ -808,13 +823,18 @@
     );
 
     gradient.addColorStop(
-      0.6,
-      "rgba(50, 20, 110, 0.015)"
+      0.58,
+      "rgba(50, 20, 110, 0.025)"
+    );
+
+    gradient.addColorStop(
+      0.82,
+      "rgba(25, 10, 55, 0.12)"
     );
 
     gradient.addColorStop(
       1,
-      "rgba(10, 5, 25, 0.18)"
+      "rgba(3, 1, 12, 0.52)"
     );
 
     ctx.fillStyle = gradient;
@@ -1203,12 +1223,25 @@
     }
 
     // -------------------------------------------------------
-    // СОЗДАЁМ ПУЗЫРЬКИ
+    // СОЗДАЁМ ПУЗЫРЬКИ И ОБНОВЛЯЕМ УДИЛЬЩИКА
     // -------------------------------------------------------
 
     if (Math.random() < dt * 4) {
       spawnBubble();
     }
+
+    angler.phase += dt * 0.8;
+    angler.x += angler.direction * 15 * dt;
+    if (angler.x > width - 105) angler.direction = -1;
+    if (angler.x < 105) angler.direction = 1;
+    angler.y = height - 145 + Math.sin(angler.phase * 1.5) * 12;
+    angler.flash = Math.max(0, angler.flash - dt * 1.4);
+
+    const lampX = angler.x + angler.direction * 42;
+    const lampY = angler.y - 46;
+    const pointerDistance = Math.hypot(mouse.x - lampX, mouse.y - lampY);
+    angler.hovered = mouse.isInside && pointerDistance < 72;
+    if (angler.hovered) angler.flash = Math.max(angler.flash, 0.35);
 
     // -------------------------------------------------------
     // ОБНОВЛЯЕМ ПУЗЫРЬКИ
@@ -1297,6 +1330,128 @@
     for (const p of particles) {
       drawParticle(p);
     }
+
+    drawAnglerfish();
+  }
+
+
+  // =========================================================
+  // ГЛУБОКОВОДНЫЙ УДИЛЬЩИК
+  // =========================================================
+
+  function drawAnglerfish() {
+    const x = angler.x;
+    const y = angler.y;
+    const facing = angler.direction;
+    const lampX = x + facing * 42;
+    const lampY = y - 46;
+    const pulse = 0.72 + Math.sin(elapsed * 2.2) * 0.12 + angler.flash * 0.9;
+
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    const glow = ctx.createRadialGradient(lampX, lampY, 2, lampX, lampY, 190 + angler.flash * 95);
+    glow.addColorStop(0, `rgba(185, 225, 255, ${0.25 * pulse})`);
+    glow.addColorStop(0.18, `rgba(157, 125, 255, ${0.18 * pulse})`);
+    glow.addColorStop(0.55, "rgba(91, 190, 218, 0.055)");
+    glow.addColorStop(1, "rgba(91, 190, 218, 0)");
+    ctx.fillStyle = glow;
+    ctx.fillRect(lampX - 210, lampY - 210, 420, 420);
+    ctx.restore();
+
+    ctx.save();
+    ctx.translate(x, y);
+    ctx.scale(facing, 1);
+    ctx.globalAlpha = 0.96;
+
+    // Хвост и плавники.
+    ctx.fillStyle = "#57356f";
+    ctx.beginPath();
+    ctx.moveTo(-44, 0);
+    ctx.quadraticCurveTo(-78, -30, -85, -13);
+    ctx.quadraticCurveTo(-72, 0, -85, 16);
+    ctx.quadraticCurveTo(-63, 26, -44, 8);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.fillStyle = "#70458e";
+    ctx.beginPath();
+    ctx.moveTo(-5, -12);
+    ctx.quadraticCurveTo(-24, -45, 5, -34);
+    ctx.quadraticCurveTo(22, -24, 20, -8);
+    ctx.closePath();
+    ctx.fill();
+
+    // Корпус с большой пастью.
+    const body = ctx.createLinearGradient(-48, -30, 50, 36);
+    body.addColorStop(0, "#34213f");
+    body.addColorStop(0.52, "#79518f");
+    body.addColorStop(1, "#24172f");
+    ctx.fillStyle = body;
+    ctx.shadowColor = "rgba(177, 115, 255, 0.42)";
+    ctx.shadowBlur = 22;
+    ctx.beginPath();
+    ctx.ellipse(0, 0, 49, 31, -0.08, 0, TAU);
+    ctx.fill();
+
+    // Нижняя челюсть и зубы.
+    ctx.shadowBlur = 0;
+    ctx.fillStyle = "#1a1025";
+    ctx.beginPath();
+    ctx.moveTo(20, 5);
+    ctx.quadraticCurveTo(55, 18, 45, 37);
+    ctx.quadraticCurveTo(20, 28, 8, 13);
+    ctx.closePath();
+    ctx.fill();
+
+    ctx.strokeStyle = "rgba(235, 220, 255, 0.85)";
+    ctx.lineWidth = 2;
+    for (let i = 0; i < 4; i++) {
+      const tx = 19 + i * 7;
+      ctx.beginPath();
+      ctx.moveTo(tx, 12 + i * 1.2);
+      ctx.lineTo(tx + 2, 22 + i * 1.2);
+      ctx.stroke();
+    }
+
+    // Глаз.
+    ctx.fillStyle = "#120c1c";
+    ctx.beginPath();
+    ctx.arc(24, -12, 5, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = "#c5f6ff";
+    ctx.beginPath();
+    ctx.arc(25, -13, 1.7, 0, TAU);
+    ctx.fill();
+
+    // Удочка и светящийся фонарь.
+    ctx.strokeStyle = "#a887c8";
+    ctx.lineWidth = 3;
+    ctx.lineCap = "round";
+    ctx.beginPath();
+    ctx.moveTo(8, -23);
+    ctx.quadraticCurveTo(25, -76, 43, -49);
+    ctx.stroke();
+
+    ctx.restore();
+
+    ctx.save();
+    ctx.globalCompositeOperation = "lighter";
+    const lampGlow = ctx.createRadialGradient(lampX, lampY, 1, lampX, lampY, 42 + angler.flash * 24);
+    lampGlow.addColorStop(0, `rgba(235, 255, 255, ${0.95 * pulse})`);
+    lampGlow.addColorStop(0.18, `rgba(164, 225, 255, ${0.65 * pulse})`);
+    lampGlow.addColorStop(0.45, `rgba(177, 128, 255, ${0.34 * pulse})`);
+    lampGlow.addColorStop(1, "rgba(177, 128, 255, 0)");
+    ctx.fillStyle = lampGlow;
+    ctx.beginPath();
+    ctx.arc(lampX, lampY, 44 + angler.flash * 24, 0, TAU);
+    ctx.fill();
+    ctx.fillStyle = "#eaffff";
+    ctx.shadowColor = "#9ceeff";
+    ctx.shadowBlur = 24 + angler.flash * 25;
+    ctx.beginPath();
+    ctx.arc(lampX, lampY, 5 + angler.flash * 2, 0, TAU);
+    ctx.fill();
+    ctx.restore();
   }
 
   // =========================================================
@@ -1347,7 +1502,7 @@
     }
 
     mouse.x = e.clientX;
-    mouse.y = e.clientY;
+    mouse.y = e.clientY + window.scrollY;
 
     mouse.isInside = true;
   }, { passive: true });
@@ -1398,12 +1553,21 @@
   // =========================================================
 
   function handleClick(event) {
-    // Игнорируем клики по интерфейсу.
-    if (
-      event.target.closest(
-        ".profile-card, .topbar"
-      )
-    ) {
+    if (event.target.closest(".profile-card, .topbar, .price-card, .contact-panel, .price-jump")) {
+      return;
+    }
+
+    const clickX = event.clientX;
+    const clickY = event.clientY + window.scrollY;
+    const lampX = angler.x + angler.direction * 42;
+    const lampY = angler.y - 46;
+    if (Math.hypot(clickX - lampX, clickY - lampY) < 70 ||
+        Math.hypot(clickX - angler.x, clickY - angler.y) < 62) {
+      angler.flash = 1.8;
+      for (let i = 0; i < 2; i++) {
+        spawnBubble(lampX + random(-8, 8), lampY + random(-8, 8), true);
+      }
+      spawnBurst(lampX, lampY, 16, true);
       return;
     }
 
@@ -1413,8 +1577,8 @@
       const b = bubbles[i];
 
       const d = Math.hypot(
-        event.clientX - b.x,
-        event.clientY - b.y
+        clickX - b.x,
+        clickY - b.y
       );
 
       if (d < b.radius + 15) {
@@ -1448,8 +1612,8 @@
     } else {
       for (let i = 0; i < 3; i++) {
         spawnBubble(
-          event.clientX + random(-12, 12),
-          event.clientY + random(-12, 12),
+          clickX + random(-12, 12),
+          clickY + random(-12, 12),
           true
         );
       }
@@ -1465,21 +1629,29 @@
   // 27. ИНИЦИАЛИЗАЦИЯ
   // =========================================================
 
-  window.addEventListener(
-    "resize",
-    resize
-  );
+  window.addEventListener("resize", resize);
+  window.addEventListener("load", resize);
+  window.addEventListener("scroll", queueResize, { passive: true });
+
+  if ("ResizeObserver" in window) {
+    const pageObserver = new ResizeObserver(queueResize);
+    pageObserver.observe(document.documentElement);
+    if (document.body) pageObserver.observe(document.body);
+  }
 
   resize();
 
   initialPopulation();
 
-  for (let i = 0; i < 30; i++) {
+  for (let i = 0; i < 45; i++) {
     spawnBubble(
       random(0, width),
       random(0, height)
     );
   }
+
+  angler.x = width * 0.72;
+  angler.y = height - 145;
 
   updateStats();
 
