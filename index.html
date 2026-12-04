@@ -1,0 +1,272 @@
+
+<!DOCTYPE html>
+<html lang="ru" data-theme="deep-abyss">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#10091e">
+  <meta name="description" content="Подводный мир loner_LIS — личное пространство и портфолио.">
+  <title>loner_LIS — Purple Aquarium</title>
+  <link rel="stylesheet" href="themes.css">
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+  <canvas id="aquarium" aria-hidden="true"></canvas>
+
+  <div class="water-overlay" aria-hidden="true"></div>
+
+  <div class="cursor-glow" aria-hidden="true"></div>
+  <div class="custom-cursor" aria-hidden="true">
+    <span></span>
+  </div>
+
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="loner_LIS — главная">
+      <span class="brand-dot"></span>
+      loner_LIS
+    </a>
+
+    <div class="topbar-controls">
+      <button
+        class="icon-button"
+        id="sound-toggle"
+        type="button"
+        aria-label="Включить звук"
+        aria-pressed="false"
+        title="Звук"
+      >
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+          <path d="M11 5 6 9H3v6h3l5 4V5Z"></path>
+          <path class="sound-wave" d="M15 9a5 5 0 0 1 0 6"></path>
+          <path class="sound-wave" d="M18 6a9 9 0 0 1 0 12"></path>
+          <path class="sound-off" d="m16 9 5 6m0-6-5 6"></path>
+        </svg>
+      </button>
+
+      <button
+        class="theme-button"
+        id="theme-toggle"
+        type="button"
+        aria-label="Переключить тему"
+      >
+        <span class="theme-indicator"></span>
+        <span id="theme-label">Deep Abyss</span>
+      </button>
+    </div>
+  </header>
+
+  <main class="scene">
+    <section class="profile-card" aria-label="Профиль loner_LIS">
+
+      <div class="card-decoration decoration-one"></div>
+      <div class="card-decoration decoration-two"></div>
+
+      <div class="profile-header">
+        <div class="avatar-wrap">
+          <div class="avatar">
+            <svg viewBox="0 0 100 100" role="img" aria-label="Аватар">
+              <defs>
+                <linearGradient id="avatar-gradient" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#d6b3ff"/>
+                  <stop offset="100%" stop-color="#6738c4"/>
+                </linearGradient>
+              </defs>
+              <circle cx="50" cy="50" r="48" fill="url(#avatar-gradient)"/>
+              <path d="M12 72 Q32 42 48 68 T88 50 V100 H12Z"
+                    fill="#29144e" opacity=".65"/>
+              <circle cx="50" cy="43" r="18" fill="#eee2ff"/>
+              <path d="M29 42 Q31 17 51 20 Q73 19 73 43
+                       Q61 34 50 35 Q39 34 29 42Z"
+                    fill="#29144e"/>
+              <path d="M24 89 Q28 62 50 62 Q73 62 77 89Z"
+                    fill="#eee2ff"/>
+              <circle cx="43" cy="45" r="2" fill="#29144e"/>
+              <circle cx="57" cy="45" r="2" fill="#29144e"/>
+              <path d="M45 53 Q50 57 55 53" fill="none"
+                    stroke="#6738c4" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <span class="online-indicator"></span>
+        </div>
+
+        <div class="profile-identity">
+          <p class="eyebrow">UNDERWATER PROFILE</p>
+          <h1>loner_LIS</h1>
+          <p class="profile-status">
+            <span class="status-dot"></span>
+            Плыву по сети ;D 
+          </p>
+        </div>
+
+        <span class="profile-badge">✦ 001</span>
+      </div>
+
+      <div class="card-divider"></div>
+
+      <nav class="tabs" aria-label="Разделы профиля" role="tablist">
+        <button class="tab active"
+                id="tab-about"
+                role="tab"
+                aria-selected="true"
+                aria-controls="panel-about"
+                data-tab="about">
+          <span>01</span> Обо мне
+        </button>
+
+        <button class="tab"
+                id="tab-links"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-links"
+                data-tab="links">
+          <span>02</span> Ссылки
+        </button>
+
+        <button class="tab"
+                id="tab-stats"
+                role="tab"
+                aria-selected="false"
+                aria-controls="panel-stats"
+                data-tab="stats">
+          <span>03</span> Аквариум
+        </button>
+      </nav>
+
+      <div class="tab-content">
+
+        <section class="tab-panel active"
+                 id="panel-about"
+                 role="tabpanel"
+                 aria-labelledby="tab-about"
+                 data-panel="about">
+
+          <p class="section-kicker">A LITTLE ABOUT ME</p>
+          <h2>Тихая глубина,<br>свой собственный код</h2>
+
+<p class="bio">
+    Привет, я <b>loner_LIS</b>. Вайбкодер, который превращает ночные идеи 
+    в работающий код: от сайтов и игр до модов и ботов для TG и Discord. 
+</p>
+
+<div class="tags">
+    <span class="tag">✦ Vibe Coding</span>
+    <span class="tag">☾ Game & Mod Dev</span>
+    <span class="tag">◈ TG & Discord Bots</span>
+    <span class="tag">⁕ Web & Apps</span>
+</div>
+
+          <div class="quote">
+            <span class="quote-mark">“</span>
+            Даже в самой глубокой воде есть свет
+          </div>
+        </section>
+
+        <section class="tab-panel"
+                 id="panel-links"
+                 role="tabpanel"
+                 aria-labelledby="tab-links"
+                 data-panel="links"
+                 hidden>
+
+          <p class="section-kicker">FIND ME IN THE OCEAN</p>
+          <h2>Связь со мной</h2>
+
+          <div class="social-links">
+
+            <a class="social-link"
+               href="https://t.me/Loner_LlS"
+               target="_blank"
+               rel="noopener noreferrer">
+              <span class="social-icon">↗</span>
+              <span>
+                <strong>Telegram</strong>
+                <small>Поговорим?</small>
+              </span>
+              <span class="link-arrow">↗</span>
+            </a>
+
+            <a class="social-link"
+               href="https://github.com/vgashh"
+               target="_blank"
+               rel="noopener noreferrer">
+              <span class="social-icon">⌘</span>
+              <span>
+                <strong>GitHub</strong>
+                <small>Мои проекты</small>
+              </span>
+              <span class="link-arrow">↗</span>
+            </a>
+
+            <a class="social-link"
+               href="https://discord.com/loner_l1s"
+               target="_blank"
+               rel="noopener noreferrer">
+              <span class="social-icon">◉</span>
+              <span>
+                <strong>Discord</strong>
+                <small>Мой сервер</small>
+              </span>
+              <span class="link-arrow">↗</span>
+            </a>
+
+          </div>
+
+          <p class="links-note">
+            Жду тебя
+          </p>
+        </section>
+
+        <section class="tab-panel"
+                 id="panel-stats"
+                 role="tabpanel"
+                 aria-labelledby="tab-stats"
+                 data-panel="stats"
+                 hidden>
+
+          <p class="section-kicker">AQUARIUM ACTIVITY</p>
+          <h2>Жизнь под водой</h2>
+
+          <div class="stats-grid">
+
+            <div class="stat-card">
+              <span class="stat-icon">◌</span>
+              <span class="stat-value" id="bubble-count">0</span>
+              <span class="stat-label">Лопнувших пузырьков</span>
+            </div>
+
+            <div class="stat-card">
+              <span class="stat-icon">🐟</span>
+              <span class="stat-value" id="fish-count">0</span>
+              <span class="stat-label">Съеденных рыбок</span>
+            </div>
+
+          </div>
+
+          <div class="aquarium-note">
+            <span class="status-dot"></span>
+            Аквариум живёт своей жизнью
+          </div>
+        </section>
+
+      </div>
+
+      <footer class="card-footer">
+        <span>MADE OF PIXELS & DREAMS</span>
+        <span class="footer-wave">≈ ≈ ≈</span>
+      </footer>
+
+    </section>
+  </main>
+
+  <div class="hint" id="interaction-hint">
+    Поймай пузырёк · Покорми рыбок
+  </div>
+
+  <script src="audio.js"></script>
+  <script src="bg-effects.js"></script>
+  <script src="cursor-effects.js"></script>
+  <script src="tabs.js"></script>
+  <script src="theme-switcher.js"></script>
+</body>
+</html>
