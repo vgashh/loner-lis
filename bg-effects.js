@@ -159,7 +159,7 @@
       phase: random(0, TAU),
       alpha: random(0.2, 0.65),
       life: 0,
-      maxLife: random(8, 16)
+      maxLife: height / 25 + 18
     });
   }
 
@@ -1240,7 +1240,8 @@
     const lampX = angler.x + angler.direction * 42;
     const lampY = angler.y - 46;
     const pointerDistance = Math.hypot(mouse.x - lampX, mouse.y - lampY);
-    angler.hovered = mouse.isInside && pointerDistance < 72;
+    const bodyDistance = Math.hypot(mouse.x - angler.x, mouse.y - angler.y);
+    angler.hovered = mouse.isInside && (pointerDistance < 82 || bodyDistance < 76);
     if (angler.hovered) angler.flash = Math.max(angler.flash, 0.35);
 
     // -------------------------------------------------------
